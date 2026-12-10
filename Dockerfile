@@ -1,6 +1,7 @@
 ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
 FROM ${WEBTOP_IMAGE}
 
+# AppMenu package and panel selection rationale: adr/2026-12-10-use-xfce-appmenu-for-the-global-menu.md
 ENV GTK_MODULES=appmenu-gtk-module
 
 COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
