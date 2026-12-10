@@ -11,7 +11,7 @@ COPY assets/touch-ui.css /etc/xdg/gtk-3.0/gtk.css
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-      appmenu-gtk2-module appmenu-gtk3-module \
+      appmenu-gtk3-module \
       ca-certificates curl gnupg xfce4-appmenu-plugin; \
     curl --fail --location --show-error --silent \
       --proto '=https' --proto-redir '=https' \
