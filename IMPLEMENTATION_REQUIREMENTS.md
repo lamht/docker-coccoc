@@ -192,8 +192,8 @@ Không cần truyền URL `.deb` thủ công hoặc đoán URL tải trực ti�
 
 -   Đường dẫn bên trong container: `/downloads`.
 -   Đường dẫn host mặc định trong dự án: `./downloads`.
--   Cho phép đổi đường dẫn host bằng `DOWNLOAD_DIR`.
--   Tiếp tục hỗ trợ `COCCOC_DOWNLOAD_DIR` như biến tương thích ngược.
+-   Cho phép đổi đường dẫn host bằng `COCCOC_DOWNLOAD_DIR`.
+-   Tiếp tục hỗ trợ `DOWNLOAD_DIR` như biến tương thích ngược.
 -   Tạo thư mục trước khi chạy.
 -   Đảm bảo user trình duyệt có quyền ghi.
 -   Không đặt download vào `/config` hoặc filesystem tạm của container.
