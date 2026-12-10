@@ -29,7 +29,7 @@ apply_desktop_settings() {
         ! grep -Fq '<property name="position" type="string" value="p=10;x=0;y=0"/>' "$panel_file" ||
         ! grep -Fq '<property name="icon-size" type="uint" value="32"/>' "$panel_file" ||
         ! grep -Fq '<property name="size" type="uint" value="48"/>' "$panel_file" ||
-        ! grep -Fq '<property name="plugin-1" type="string" value="applicationsmenu">' "$panel_file" ||
+        ! grep -Fq '<property name="plugin-1" type="string" value="appmenu-xfce"/>' "$panel_file" ||
         ! grep -Fq '<property name="plugin-5" type="string" value="tasklist"/>' "$panel_file" ||
         ! grep -Fq '<property name="theme" type="string" value="Default-xhdpi"/>' "$wm_file" ||
         ! grep -Fq '<property name="button_layout" type="string" value="O|HMC"/>' "$wm_file" ||

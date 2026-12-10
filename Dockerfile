@@ -1,6 +1,8 @@
 ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
 FROM ${WEBTOP_IMAGE}
 
+ENV GTK_MODULES=appmenu-gtk-module
+
 COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
 COPY assets/xfce4-panel.xml /defaults/xfce/xfce4-panel.xml
 COPY assets/mint-layout.svg /usr/share/backgrounds/mint-layout.svg
@@ -8,7 +10,9 @@ COPY assets/touch-ui.css /etc/xdg/gtk-3.0/gtk.css
 
 RUN set -eux; \
     apt-get update; \
-    apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
+    apt-get install -y --no-install-recommends \
+      appmenu-gtk2-module appmenu-gtk3-module \
+      ca-certificates curl gnupg xfce4-appmenu-plugin; \
     curl --fail --location --show-error --silent \
       --proto '=https' --proto-redir '=https' \
       https://browser-linux.coccoc.com/deb/public.gpg \
