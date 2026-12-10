@@ -9,44 +9,50 @@ profile_dir=/config/.config/xfce4/xfconf/xfce-perchannel-xml
 apply_desktop_settings() {
     local panel_file=$1
     local wm_file=$2
-    local desktop_file=$3
-    local xsettings_file=$4
 
     sed -i -E \
-        -e '/<property name="theme" type="string"/s/value="[^"]*"/value="Default-xhdpi"/' \
-        -e '/<property name="button_layout" type="string"/s/value="[^"]*"/value="O|HMC"/' \
+        -e '/<property name="icon-size" type="uint"/s/value="[0-9]+"/value="19"/' \
+        -e '/<property name="size" type="uint"/s/value="[0-9]+"/value="44"/' \
+        "$panel_file"
+    sed -i -E \
+        -e '/<property name="theme" type="string"/s/value="[^"]*"/value="Coccoc-Large"/' \
+        -e '/<property name="button_layout" type="string"/s/value="[^"]*"/value="CHM|O"/' \
         "$wm_file"
-    sed -i -E \
-        -e '/<property name="ThemeName" type="string"/s/value="[^"]*"/value="Adwaita-dark"/' \
-        -e '/<property name="IconThemeName" type="string"/s/value="[^"]*"/value="Adwaita"/' \
-        -e '/<property name="FontName" type="string"/s/value="[^"]*"/value="Sans 14"/' \
-        "$xsettings_file"
-    sed -i -E \
-        -e '/<property name="last-image" type="string"/s|value="[^"]*"|value="/usr/share/backgrounds/mint-layout.svg"|' \
-        "$desktop_file"
 
-    if ! grep -Fq '<property name="position" type="string" value="p=6;x=0;y=0"/>' "$panel_file" ||
-        ! grep -Fq '<property name="position" type="string" value="p=10;x=0;y=0"/>' "$panel_file" ||
-        ! grep -Fq '<property name="icon-size" type="uint" value="32"/>' "$panel_file" ||
-        ! grep -Fq '<property name="size" type="uint" value="48"/>' "$panel_file" ||
-        ! grep -Fq '<property name="plugin-1" type="string" value="whiskermenu">' "$panel_file" ||
-        ! grep -Fq '<property name="plugin-5" type="string" value="tasklist"/>' "$panel_file" ||
-        ! grep -Fq '<property name="theme" type="string" value="Default-xhdpi"/>' "$wm_file" ||
-        ! grep -Fq '<property name="button_layout" type="string" value="O|HMC"/>' "$wm_file" ||
-        ! grep -Fq '<property name="ThemeName" type="string" value="Adwaita-dark"/>' "$xsettings_file" ||
-        ! grep -Fq '<property name="IconThemeName" type="string" value="Adwaita"/>' "$xsettings_file" ||
-        ! grep -Fq '<property name="FontName" type="string" value="Sans 14"/>' "$xsettings_file" ||
-        ! grep -Fq 'value="/usr/share/backgrounds/mint-layout.svg"' "$desktop_file"; then
+    if ! grep -q '<property name="icon-size" type="uint" value="19"/>' "$panel_file" ||
+        ! grep -q '<property name="size" type="uint" value="44"/>' "$panel_file" ||
+        ! grep -q '<property name="theme" type="string" value="Coccoc-Large"/>' "$wm_file" ||
+        ! grep -q '<property name="button_layout" type="string" value="CHM|O"/>' "$wm_file"; then
         echo "[desktop-config] Failed to apply the managed XFCE settings." >&2
         return 1
     fi
 }
 
+restore_string_property() {
+    local target_file=$1
+    local defaults_file=$2
+    local property=$3
+    local default_value
+    local escaped_value
+
+    default_value=$(sed -n -E \
+        "/<property name=\"$property\" type=\"string\"/s/.*value=\"([^\"]*)\".*/\\1/p" \
+        "$defaults_file" | head -n 1)
+    if [[ -z "$default_value" ]] ||
+        ! grep -Fq "<property name=\"$property\" type=\"string\"" "$target_file"; then
+        echo "[desktop-config] Failed to restore XFCE property $property." >&2
+        return 1
+    fi
+
+    escaped_value=$(printf '%s' "$default_value" | sed 's/[\\&|]/\\&/g')
+    sed -i -E \
+        "/<property name=\"$property\" type=\"string\"/s|value=\"[^\"]*\"|value=\"$escaped_value\"|" \
+        "$target_file"
+}
+
 apply_desktop_settings \
     "$defaults_dir/xfce4-panel.xml" \
-    "$defaults_dir/xfwm4.xml" \
-    "$defaults_dir/xfce4-desktop.xml" \
-    "$defaults_dir/xsettings.xml"
+    "$defaults_dir/xfwm4.xml"
 
 if [[ -d "$profile_dir" ]]; then
     for config_file in xfce4-panel.xml xfwm4.xml xfce4-desktop.xml xsettings.xml; do
@@ -55,14 +61,34 @@ if [[ -d "$profile_dir" ]]; then
         fi
     done
 
-    cp "$defaults_dir/xfce4-panel.xml" "$profile_dir/xfce4-panel.xml"
+    panel_file=$profile_dir/xfce4-panel.xml
+    if grep -Fq '<property name="panel-2" type="empty">' "$panel_file" &&
+        grep -Eq 'value="(applicationsmenu|appmenu-xfce|whiskermenu)"' "$panel_file"; then
+        cp "$defaults_dir/xfce4-panel.xml" "$panel_file"
+        echo "[desktop-config] Restored the base XFCE panel layout."
+    fi
+
     apply_desktop_settings \
-        "$profile_dir/xfce4-panel.xml" \
-        "$profile_dir/xfwm4.xml" \
+        "$panel_file" \
+        "$profile_dir/xfwm4.xml"
+    restore_string_property \
         "$profile_dir/xfce4-desktop.xml" \
-        "$profile_dir/xsettings.xml"
+        "$defaults_dir/xfce4-desktop.xml" \
+        last-image
+    restore_string_property \
+        "$profile_dir/xsettings.xml" \
+        "$defaults_dir/xsettings.xml" \
+        ThemeName
+    restore_string_property \
+        "$profile_dir/xsettings.xml" \
+        "$defaults_dir/xsettings.xml" \
+        IconThemeName
+    restore_string_property \
+        "$profile_dir/xsettings.xml" \
+        "$defaults_dir/xsettings.xml" \
+        FontName
     chown abc:abc \
-        "$profile_dir/xfce4-panel.xml" \
+        "$panel_file" \
         "$profile_dir/xfwm4.xml" \
         "$profile_dir/xfce4-desktop.xml" \
         "$profile_dir/xsettings.xml"

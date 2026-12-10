@@ -1,16 +1,19 @@
 ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
 FROM ${WEBTOP_IMAGE}
 
-# See adr/2026-12-10-use-whisker-menu-for-a-stable-xfce-panel.md for the menu choice.
+COPY --chmod=0644 scripts/create-xfwm-theme.py /tmp/create-xfwm-theme.py
+RUN python3 /tmp/create-xfwm-theme.py \
+      /usr/share/themes/Default-xhdpi/xfwm4 \
+      /usr/share/themes/Coccoc-Large/xfwm4 \
+    && rm /tmp/create-xfwm-theme.py
+
 COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
-COPY assets/xfce4-panel.xml /defaults/xfce/xfce4-panel.xml
-COPY assets/mint-layout.svg /usr/share/backgrounds/mint-layout.svg
 COPY assets/touch-ui.css /etc/xdg/gtk-3.0/gtk.css
 
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-      ca-certificates curl gnupg xfce4-whiskermenu-plugin; \
+      ca-certificates curl gnupg; \
     curl --fail --location --show-error --silent \
       --proto '=https' --proto-redir '=https' \
       https://browser-linux.coccoc.com/deb/public.gpg \

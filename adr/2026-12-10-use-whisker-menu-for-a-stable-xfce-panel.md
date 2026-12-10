@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: rejected
 date: 2026-12-10
 decision-makers: repository maintainers
 ---

@@ -27,11 +27,10 @@ mất khi container được tạo lại.
 -   Giữ nguyên profile trình duyệt qua các lần restart/recreate
     container.
 -   Map thư mục tải xuống từ host vào container.
--   Lưu cấu hình XFCE trong repository theo bố cục Mint: thanh menu tối ở
-    phía trên, thanh tác vụ ở phía dưới, theme GTK tối, biểu tượng Adwaita
-    và hình nền tím; đặt nút cửa sổ ở bên phải. Đảm bảo panel, nút và mục
-    menu có vùng chạm tối thiểu 44px. Áp dụng bố cục cho profile `/config`
-    đã tồn tại nhưng giữ nguyên các tùy chọn profile không liên quan.
+-   Giữ bố cục XFCE mặc định; đặt hàng panel 44px, icon 19px và nút điều
+    khiển cửa sổ lớn hơn 1,5 lần. Đảm bảo nút GTK và mục menu có vùng
+    chạm tối thiểu 44px, kể cả với profile `/config` đã tồn tại, nhưng
+    không thay đổi các tùy chọn giao diện khác của người dùng.
 -   Đặt thư mục download mặc định của Cốc Cốc thành `/downloads` nếu
     phiên bản Cốc Cốc hỗ trợ chính sách này; nếu không, cung cấp hướng
     dẫn đặt trong phần Settings của trình duyệt.
