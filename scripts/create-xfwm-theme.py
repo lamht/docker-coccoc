@@ -38,6 +38,7 @@ def scale_xpm(source: Path, target: Path) -> tuple[int, int]:
     color_start = 1
     row_start = color_start + color_count
     rows = values[row_start:row_start + height]
+    # The built-in menu-state XPMs omit their final border row.
     if len(rows) == height - 1 and rows and all(
         len(row) == width * chars_per_pixel for row in rows
     ):

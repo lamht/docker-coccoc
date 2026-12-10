@@ -27,10 +27,11 @@ mất khi container được tạo lại.
 -   Giữ nguyên profile trình duyệt qua các lần restart/recreate
     container.
 -   Map thư mục tải xuống từ host vào container.
--   Giữ bố cục XFCE mặc định; đặt hàng panel 44px, icon 19px và nút điều
-    khiển cửa sổ lớn hơn 1,5 lần. Đảm bảo nút GTK và mục menu có vùng
-    chạm tối thiểu 44px, kể cả với profile `/config` đã tồn tại, nhưng
-    không thay đổi các tùy chọn giao diện khác của người dùng.
+-   Lưu cấu hình tùy chỉnh XFCE trong repository; áp dụng kích thước panel,
+    icon và theme cửa sổ với nút điều khiển lớn hơn 1,5 lần, kiểu đèn giao
+    thông macOS (đóng/thu nhỏ/phóng to) ở bên trái thanh tiêu đề khi khởi
+    động, kể cả với profile `/config` đã tồn tại, nhưng không thay thế các
+    tùy chọn người dùng khác.
 -   Đặt thư mục download mặc định của Cốc Cốc thành `/downloads` nếu
     phiên bản Cốc Cốc hỗ trợ chính sách này; nếu không, cung cấp hướng
     dẫn đặt trong phần Settings của trình duyệt.

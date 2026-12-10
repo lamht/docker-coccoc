@@ -8,12 +8,10 @@ RUN python3 /tmp/create-xfwm-theme.py \
     && rm /tmp/create-xfwm-theme.py
 
 COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
-COPY assets/touch-ui.css /etc/xdg/gtk-3.0/gtk.css
 
 RUN set -eux; \
     apt-get update; \
-    apt-get install -y --no-install-recommends \
-      ca-certificates curl gnupg; \
+    apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
     curl --fail --location --show-error --silent \
       --proto '=https' --proto-redir '=https' \
       https://browser-linux.coccoc.com/deb/public.gpg \
