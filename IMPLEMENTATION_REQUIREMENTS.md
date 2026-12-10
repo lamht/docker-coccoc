@@ -197,6 +197,9 @@ Không cần truyền URL `.deb` thủ công hoặc đoán URL tải trực ti�
 -   Tiếp tục hỗ trợ `DOWNLOAD_DIR` như biến tương thích ngược.
 -   Tạo thư mục trước khi chạy.
 -   Đảm bảo user trình duyệt có quyền ghi.
+-   Đặt quyền `/downloads` thành `777` ở mỗi lần container khởi động để
+    khắc phục quyền ghi trên bind mount; thao tác này cũng cho phép mọi
+    user trên host ghi vào thư mục.
 -   Không đặt download vào `/config` hoặc filesystem tạm của container.
 -   Nếu có thể áp dụng policy quản lý download của Cốc Cốc/Chromium, cấu
     hình download mặc định là `/downloads` và tắt hộp thoại chọn vị trí.

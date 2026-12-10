@@ -1,6 +1,8 @@
 #!/usr/bin/with-contenv bash
 set -euo pipefail
 
+chmod 777 /downloads
+
 defaults_dir=/defaults/xfce
 profile_dir=/config/.config/xfce4/xfconf/xfce-perchannel-xml
 
