@@ -1,0 +1,21 @@
+ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
+FROM ${WEBTOP_IMAGE}
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
+    curl --fail --location --show-error --silent \
+      --proto '=https' --proto-redir '=https' \
+      https://browser-linux.coccoc.com/deb/public.gpg \
+      --output /tmp/coccoc-browser.asc; \
+    gpg --dearmor --yes \
+      --output /usr/share/keyrings/coccoc-browser.gpg \
+      /tmp/coccoc-browser.asc; \
+    printf '%s\n' \
+      'deb [arch=any signed-by=/usr/share/keyrings/coccoc-browser.gpg] https://browser-linux.coccoc.com/deb/ stable main' \
+      > /etc/apt/sources.list.d/coccoc-browser.list; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends coccoc-browser-stable; \
+    rm -f /tmp/coccoc-browser.asc; \
+    apt-get clean; \
+    rm -rf /var/lib/apt/lists/*
