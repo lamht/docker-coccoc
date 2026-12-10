@@ -25,8 +25,8 @@ apply_desktop_settings() {
         -e '/<property name="last-image" type="string"/s|value="[^"]*"|value="/usr/share/backgrounds/mint-layout.svg"|' \
         "$desktop_file"
 
-    if ! grep -Fq '<property name="position" type="string" value="p=10;x=0;y=0"/>' "$panel_file" ||
-        ! grep -Fq '<property name="position" type="string" value="p=6;x=0;y=0"/>' "$panel_file" ||
+    if ! grep -Fq '<property name="position" type="string" value="p=6;x=0;y=0"/>' "$panel_file" ||
+        ! grep -Fq '<property name="position" type="string" value="p=10;x=0;y=0"/>' "$panel_file" ||
         ! grep -Fq '<property name="icon-size" type="uint" value="32"/>' "$panel_file" ||
         ! grep -Fq '<property name="size" type="uint" value="48"/>' "$panel_file" ||
         ! grep -Fq '<property name="plugin-1" type="string" value="applicationsmenu">' "$panel_file" ||
