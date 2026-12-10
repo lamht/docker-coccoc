@@ -118,6 +118,8 @@ Compose phải có service `browser` và các yêu cầu sau:
 -   Volume tải file: `./downloads:/downloads`
 -   `restart: unless-stopped`
 -   `shm_size` mặc định `1gb` hoặc cao hơn nếu kiểm thử cho thấy cần.
+-   Cho phép user namespace để sandbox tích hợp của Cốc Cốc hoạt động;
+    không chạy trình duyệt với `--no-sandbox`.
 -   Múi giờ mặc định `Asia/Ho_Chi_Minh`.
 -   Cho phép cấu hình `PUID` và `PGID` qua `.env`.
 -   Không bật `privileged: true`.
@@ -142,6 +144,9 @@ services:
     volumes:
       - ./config:/config
       - ${DOWNLOAD_DIR:-./downloads}:/downloads
+    # Cốc Cốc cần user namespace; browser sandbox vẫn được bật.
+    security_opt:
+      - seccomp=unconfined
     shm_size: "1gb"
     restart: unless-stopped
 ```
@@ -214,6 +219,10 @@ docker exec coccoc-browser sh -lc 'test -w /downloads && echo writable'
 -   Mặc định chỉ khuyến nghị truy cập trong LAN hoặc qua VPN.
 -   Không mở trực tiếp Webtop ra Internet nếu chưa có lớp xác thực và
     HTTPS phù hợp.
+-   `seccomp=unconfined` bỏ bộ lọc syscall của Docker để Cốc Cốc tạo user
+    namespace; sandbox riêng của trình duyệt vẫn được bật. Chỉ dùng trên
+    host đáng tin cậy, giới hạn truy cập Webtop vào LAN/VPN và không thêm
+    `privileged: true` hoặc `--no-sandbox`.
 -   Nếu cần truy cập từ xa, đề xuất reverse proxy có TLS và
     authentication, hoặc VPN.
 -   Không đưa mật khẩu vào Dockerfile hoặc Git.

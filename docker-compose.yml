@@ -9,6 +9,10 @@ services:
       PUID: "${PUID:-1000}"
       PGID: "${PGID:-1000}"
       TZ: "${TZ:-Asia/Ho_Chi_Minh}"
+    # Cốc Cốc needs user namespaces for its browser sandbox; Docker's default
+    # seccomp profile blocks them. Keep the browser sandbox enabled.
+    security_opt:
+      - seccomp=unconfined
     ports:
       - "${WEBTOP_HTTPS_PORT:-3000}:3001"
     volumes:
