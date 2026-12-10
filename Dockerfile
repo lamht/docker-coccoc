@@ -1,6 +1,12 @@
 ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
 FROM ${WEBTOP_IMAGE}
 
+COPY --chmod=0644 scripts/create-xfwm-theme.py /tmp/create-xfwm-theme.py
+RUN python3 /tmp/create-xfwm-theme.py \
+      /usr/share/themes/Default-xhdpi/xfwm4 \
+      /usr/share/themes/Coccoc-Large/xfwm4 \
+    && rm /tmp/create-xfwm-theme.py
+
 COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
 
 RUN set -eux; \
