@@ -28,9 +28,10 @@ mất khi container được tạo lại.
     container.
 -   Map thư mục tải xuống từ host vào container.
 -   Lưu cấu hình tùy chỉnh XFCE trong repository; áp dụng kích thước panel,
-    icon và theme cửa sổ với nút điều khiển lớn hơn 1,5 lần khi khởi động,
-    kể cả với profile `/config` đã tồn tại, nhưng không thay thế các tùy chọn
-    người dùng khác.
+    icon và theme cửa sổ với nút điều khiển lớn hơn 1,5 lần, kiểu đèn giao
+    thông macOS (đóng/thu nhỏ/phóng to) ở bên trái thanh tiêu đề khi khởi
+    động, kể cả với profile `/config` đã tồn tại, nhưng không thay thế các
+    tùy chọn người dùng khác.
 -   Đặt thư mục download mặc định của Cốc Cốc thành `/downloads` nếu
     phiên bản Cốc Cốc hỗ trợ chính sách này; nếu không, cung cấp hướng
     dẫn đặt trong phần Settings của trình duyệt.

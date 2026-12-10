@@ -14,11 +14,13 @@ apply_desktop_settings() {
         "$panel_file"
     sed -i -E \
         -e '/<property name="theme" type="string"/s/value="[^"]*"/value="Coccoc-Large"/' \
+        -e '/<property name="button_layout" type="string"/s/value="[^"]*"/value="CHM|O"/' \
         "$wm_file"
 
     if ! grep -q '<property name="icon-size" type="uint" value="48"/>' "$panel_file" ||
         ! grep -q '<property name="size" type="uint" value="64"/>' "$panel_file" ||
-        ! grep -q '<property name="theme" type="string" value="Coccoc-Large"/>' "$wm_file"; then
+        ! grep -q '<property name="theme" type="string" value="Coccoc-Large"/>' "$wm_file" ||
+        ! grep -q '<property name="button_layout" type="string" value="CHM|O"/>' "$wm_file"; then
         echo "[desktop-config] Failed to apply the managed XFCE settings." >&2
         return 1
     fi
