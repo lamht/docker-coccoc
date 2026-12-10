@@ -16,6 +16,7 @@ RUN set -eux; \
       > /etc/apt/sources.list.d/coccoc-browser.list; \
     apt-get update; \
     apt-get install -y --no-install-recommends coccoc-browser-stable; \
+    apt-get purge -y --auto-remove gnupg; \
     rm -f /tmp/coccoc-browser.asc; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/*
