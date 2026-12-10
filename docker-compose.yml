@@ -14,9 +14,9 @@ services:
       - seccomp=unconfined
       - apparmor=unconfined
     ports:
-      - "${WEBTOP_HTTPS_PORT:-3000}:3001"
+      - "${WEBTOP_HTTPS_PORT:-3002}:3001"
     volumes:
       - ./config:/config
-      - "${COCCOC_DOWNLOAD_DIR:-./downloads}:/downloads"
+      - "${DOWNLOAD_DIR:-./downloads}:/downloads"
     shm_size: "1gb"
     restart: unless-stopped

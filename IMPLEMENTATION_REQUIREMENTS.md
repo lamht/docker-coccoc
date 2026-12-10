@@ -27,6 +27,9 @@ mất khi container được tạo lại.
 -   Giữ nguyên profile trình duyệt qua các lần restart/recreate
     container.
 -   Map thư mục tải xuống từ host vào container.
+-   Lưu cấu hình tùy chỉnh XFCE trong repository; áp dụng kích thước panel,
+    icon và theme cửa sổ khi khởi động, kể cả với profile `/config` đã tồn tại,
+    nhưng không thay thế các tùy chọn người dùng khác.
 -   Đặt thư mục download mặc định của Cốc Cốc thành `/downloads` nếu
     phiên bản Cốc Cốc hỗ trợ chính sách này; nếu không, cung cấp hướng
     dẫn đặt trong phần Settings của trình duyệt.
@@ -112,7 +115,7 @@ Compose phải có service `browser` và các yêu cầu sau:
 -   `container_name`: `coccoc-browser`
 -   Compose project name: `coccoc`
 -   Build image từ `Dockerfile` trong repository.
--   Publish HTTPS Webtop bằng cổng host mặc định `3000`, map tới TLS
+-   Publish HTTPS Webtop bằng cổng host mặc định `3002`, map tới TLS
     listener nội bộ `3001`. Không publish HTTP không mã hóa.
 -   Volume profile: `./config:/config`
 -   Volume tải file: `./downloads:/downloads`
@@ -141,7 +144,7 @@ services:
       PGID: "${PGID:-1000}"
       TZ: "${TZ:-Asia/Ho_Chi_Minh}"
     ports:
-      - "${WEBTOP_HTTPS_PORT:-3000}:3001"
+      - "${WEBTOP_HTTPS_PORT:-3002}:3001"
     volumes:
       - ./config:/config
       - ${DOWNLOAD_DIR:-./downloads}:/downloads
@@ -280,7 +283,7 @@ Tạo `.env.example` tối thiểu gồm:
 PUID=1000
 PGID=1000
 TZ=Asia/Ho_Chi_Minh
-WEBTOP_HTTPS_PORT=3000
+WEBTOP_HTTPS_PORT=3002
 DOWNLOAD_DIR=./downloads
 ```
 
@@ -301,6 +304,8 @@ Chỉ coi dự án hoàn thành khi tất cả các kiểm tra sau đạt:
 -   [ ] User container có quyền ghi và tạo thư mục con.
 -   [ ] Profile và cài đặt vẫn còn sau restart.
 -   [ ] Profile và cài đặt vẫn còn sau recreate container.
+-   [ ] Cấu hình XFCE do repository quản lý được áp dụng sau recreate mà vẫn
+    giữ các tùy chọn profile không liên quan.
 -   [ ] Container tự khởi động sau Docker restart.
 -   [ ] README phản ánh đúng các lệnh và cổng đang dùng.
 -   [ ] Không chứa secret, profile hoặc file download trong Git.

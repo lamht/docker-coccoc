@@ -1,6 +1,8 @@
 ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
 FROM ${WEBTOP_IMAGE}
 
+COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
+
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg; \
