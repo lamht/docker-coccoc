@@ -112,7 +112,8 @@ Compose phải có service `browser` và các yêu cầu sau:
 -   `container_name`: `coccoc-browser`
 -   Compose project name: `coccoc`
 -   Build image từ `Dockerfile` trong repository.
--   Cổng HTTP Webtop mặc định `3000`.
+-   Publish HTTPS Webtop bằng cổng host mặc định `3000`, map tới TLS
+    listener nội bộ `3001`. Không publish HTTP không mã hóa.
 -   Volume profile: `./config:/config`
 -   Volume tải file: `./downloads:/downloads`
 -   `restart: unless-stopped`
@@ -137,7 +138,7 @@ services:
       PGID: "${PGID:-1000}"
       TZ: "${TZ:-Asia/Ho_Chi_Minh}"
     ports:
-      - "${WEBTOP_HTTP_PORT:-3000}:3000"
+      - "${WEBTOP_HTTPS_PORT:-3000}:3001"
     volumes:
       - ./config:/config
       - ${DOWNLOAD_DIR:-./downloads}:/downloads
@@ -266,7 +267,7 @@ Tạo `.env.example` tối thiểu gồm:
 PUID=1000
 PGID=1000
 TZ=Asia/Ho_Chi_Minh
-WEBTOP_HTTP_PORT=3000
+WEBTOP_HTTPS_PORT=3000
 DOWNLOAD_DIR=./downloads
 ```
 
