@@ -27,6 +27,11 @@ def scale_xpm(source: Path, target: Path) -> None:
     color_start = 1
     row_start = color_start + color_count
     rows = values[row_start:row_start + height]
+    # The built-in menu-state XPMs omit their final border row.
+    if len(rows) == height - 1 and rows and all(
+        len(row) == width * chars_per_pixel for row in rows
+    ):
+        rows.append(rows[-1])
     if len(rows) != height or any(len(row) != width * chars_per_pixel for row in rows):
         raise ValueError(f"Invalid XPM pixel data in {source}")
 
@@ -54,7 +59,7 @@ def scale_xpm(source: Path, target: Path) -> None:
         *values[row_start + height:],
     ]
     output = "/* XPM */\nstatic char * scaled_xfwm[] = {\n"
-    output += ",\n".join(f"    {json.dumps(value)}" for value in output_values)
+    output += ",\n".join(json.dumps(value) for value in output_values)
     output += "\n};\n"
     target.write_text(output, encoding="ascii")
 
