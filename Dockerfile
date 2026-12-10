@@ -1,9 +1,7 @@
 ARG WEBTOP_IMAGE=lscr.io/linuxserver/webtop:ubuntu-xfce
 FROM ${WEBTOP_IMAGE}
 
-# AppMenu package and panel selection rationale: adr/2026-12-10-use-xfce-appmenu-for-the-global-menu.md
-ENV GTK_MODULES=appmenu-gtk-module
-
+# See adr/2026-12-10-use-whisker-menu-for-a-stable-xfce-panel.md for the menu choice.
 COPY --chmod=0755 scripts/desktop-config.sh /custom-cont-init.d/50-desktop-config.sh
 COPY assets/xfce4-panel.xml /defaults/xfce/xfce4-panel.xml
 COPY assets/mint-layout.svg /usr/share/backgrounds/mint-layout.svg
@@ -12,8 +10,7 @@ COPY assets/touch-ui.css /etc/xdg/gtk-3.0/gtk.css
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-      appmenu-gtk3-module \
-      ca-certificates curl gnupg xfce4-appmenu-plugin; \
+      ca-certificates curl gnupg xfce4-whiskermenu-plugin; \
     curl --fail --location --show-error --silent \
       --proto '=https' --proto-redir '=https' \
       https://browser-linux.coccoc.com/deb/public.gpg \

@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by [Use Whisker Menu for a Stable XFCE Panel](2026-12-10-use-whisker-menu-for-a-stable-xfce-panel.md)
 date: 2026-12-10
 decision-makers: repository maintainers
 ---
