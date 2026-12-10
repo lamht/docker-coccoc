@@ -30,8 +30,8 @@ Use `xfce4-whiskermenu-plugin` for the top-panel application launcher, retain th
 
 ### Verification
 
-- [ ] GitHub Actions image build installs `xfce4-whiskermenu-plugin` and publishes successfully.
-- [ ] Panel configuration and profile validation both use `whiskermenu`.
+- [x] GitHub Actions image build installs `xfce4-whiskermenu-plugin` and publishes successfully (run `48531635471`, commit `2e0ef4e`).
+- [x] Panel configuration and profile validation both use `whiskermenu`.
 - [ ] On startup, XFCE shows no plugin-loading dialog and the top-panel menu opens.
 
 ## Alternatives Considered
@@ -41,4 +41,4 @@ Use `xfce4-whiskermenu-plugin` for the top-panel application launcher, retain th
 
 ## More Information
 
-Supersedes [Use XFCE AppMenu for the Global Menu](2026-12-10-use-xfce-appmenu-for-the-global-menu.md). Reference: https://samwhelp.github.io/linuxmint-xfce-adjustment/ (panel configuration uses `whiskermenu`). Revisit if a verified AppMenu build can load in the target XFCE runtime and the global menu remains a requirement.
+Supersedes [Use XFCE AppMenu for the Global Menu](2026-12-10-use-xfce-appmenu-for-the-global-menu.md). Reference: https://samwhelp.github.io/linuxmint-xfce-adjustment/ (panel configuration uses `whiskermenu`). Runtime GUI verification requires deploying the image; no local Docker runtime is available. Revisit if a verified AppMenu build can load in the target XFCE runtime and the global menu remains a requirement.
