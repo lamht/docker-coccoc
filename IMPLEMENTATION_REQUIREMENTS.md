@@ -194,6 +194,8 @@ Không cần truyền URL `.deb` thủ công hoặc đoán URL tải trực ti�
 -   Không đặt download vào `/config` hoặc filesystem tạm của container.
 -   Nếu có thể áp dụng policy quản lý download của Cốc Cốc/Chromium, cấu
     hình download mặc định là `/downloads` và tắt hộp thoại chọn vị trí.
+-   Áp dụng managed policy `DownloadDirectory=/downloads` và
+    `PromptForDownloadLocation=false`.
 -   Nếu policy không được phiên bản Cốc Cốc hỗ trợ, hướng dẫn người dùng
     vào Settings → Downloads và đặt `/downloads`.
 -   Kiểm thử tải file nhỏ, file lớn và file có tên Unicode; xác nhận

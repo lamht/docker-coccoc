@@ -17,6 +17,10 @@ RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends coccoc-browser-stable; \
     apt-get purge -y --auto-remove gnupg; \
+    install -d -m 0755 /etc/opt/coccoc/policies/managed; \
+    printf '%s\n' \
+      '{"DownloadDirectory":"/downloads","PromptForDownloadLocation":false}' \
+      > /etc/opt/coccoc/policies/managed/downloads.json; \
     rm -f /tmp/coccoc-browser.asc; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/*
