@@ -16,7 +16,7 @@ services:
     ports:
       - "${WEBTOP_HTTPS_PORT:-3002}:3001"
     volumes:
-      - ./config:/config
-      - "${DOWNLOAD_DIR:-./downloads}:/downloads"
+      - ./config:/config:rw
+      - "${DOWNLOAD_DIR:-./downloads}:/downloads:rw"
     shm_size: "1gb"
     restart: unless-stopped
